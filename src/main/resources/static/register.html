@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create an Athenaeum Digital Library account to borrow books, place reservations, and track your reading activity.">
+    <title>Create Account | Athenaeum Digital Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="auth-page">
+        <!-- Editorial Left Showcase -->
+        <aside class="auth-showcase" aria-label="Membership benefits">
+            <div>
+                <a href="index.html" class="brand-mark">
+                    <span class="brand-mark__crest" aria-hidden="true">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </span>
+                    <span class="brand-mark__text">
+                        <span class="brand-mark__title" style="color: #FFFFFF;">Athenaeum</span>
+                        <span class="brand-mark__subtitle">Digital Library</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="auth-showcase__content">
+                <h1 class="auth-showcase__quote">
+                    Begin Your <span>Digital</span> Membership Today.
+                </h1>
+                <p class="auth-showcase__text">
+                    Register in under a minute to unlock full borrowing privileges, waitlist reservations when popular titles are out,
+                    and a dedicated personal library dashboard.
+                </p>
+
+                <div class="auth-perks">
+                    <div class="auth-perk">
+                        <span class="auth-perk__icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+                        <span>Instant borrowing for any available catalog title</span>
+                    </div>
+                    <div class="auth-perk">
+                        <span class="auth-perk__icon" aria-hidden="true"><i class="fa-solid fa-calendar-check"></i></span>
+                        <span>Clear 14-day due dates and self-service returns</span>
+                    </div>
+                    <div class="auth-perk">
+                        <span class="auth-perk__icon" aria-hidden="true"><i class="fa-solid fa-user-shield"></i></span>
+                        <span>Encrypted passwords and role-verified access</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-showcase__footer">
+                All new accounts are registered with standard Member privileges.
+            </div>
+        </aside>
+
+        <!-- Registration Form Panel -->
+        <section class="auth-panel" aria-labelledby="registerHeading">
+            <div class="auth-card">
+                <div class="auth-card__top">
+                    <a href="index.html" class="auth-back-link">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span>Back to Homepage</span>
+                    </a>
+                </div>
+
+                <h2 class="auth-card__title" id="registerHeading">Create Account</h2>
+                <p class="auth-card__subtitle">Join Athenaeum Digital Library to start borrowing.</p>
+
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <label for="name" class="form-label">Full Name <span class="required-mark">*</span></label>
+                        <div class="input-wrapper input-wrapper--icon">
+                            <i class="fa-regular fa-user input-icon" aria-hidden="true"></i>
+                            <input type="text" id="name" name="name" class="form-control" maxlength="100" autocomplete="name" placeholder="Enter your full name" required>
+                        </div>
+                        <span class="field-error" id="nameError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address <span class="required-mark">*</span></label>
+                        <div class="input-wrapper input-wrapper--icon">
+                            <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                            <input type="email" id="email" name="email" class="form-control" maxlength="150" autocomplete="email" placeholder="you@example.com" required>
+                        </div>
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password <span class="required-mark">*</span></label>
+                        <div class="input-wrapper input-wrapper--icon input-wrapper--password">
+                            <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                            <input type="password" id="password" name="password" class="form-control" autocomplete="new-password" placeholder="Minimum 8 characters" required>
+                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <span class="field-hint" id="passwordHint">Must contain at least 8 characters.</span>
+                        <span class="field-error" id="passwordError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="confirmPassword" class="form-label">Confirm Password <span class="required-mark">*</span></label>
+                        <div class="input-wrapper input-wrapper--icon input-wrapper--password">
+                            <i class="fa-solid fa-shield-halved input-icon" aria-hidden="true"></i>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-control" autocomplete="new-password" placeholder="Re-enter your password" required>
+                            <button type="button" class="password-toggle" data-toggle-password="confirmPassword" aria-label="Show confirm password" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="confirmPasswordError"></span>
+                    </div>
+
+                    <button type="submit" id="registerSubmitBtn" class="btn btn--primary btn--lg btn--block">
+                        <span>Create Account</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+
+                    <div id="registerFeedback" class="inline-feedback" role="alert" aria-live="polite"></div>
+                </form>
+
+                <div class="auth-card__footer">
+                    Already have an account?
+                    <a href="login.html">Sign in here</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/register.js"></script>
+</body>
+
+</html>

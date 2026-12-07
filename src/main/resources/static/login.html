@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sign in to Athenaeum Digital Library to manage borrowed books, reservations, and fines.">
+    <title>Member Login | Athenaeum Digital Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <main class="auth-page">
+        <!-- Editorial Left Showcase -->
+        <aside class="auth-showcase" aria-label="Library overview">
+            <div>
+                <a href="index.html" class="brand-mark">
+                    <span class="brand-mark__crest" aria-hidden="true">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </span>
+                    <span class="brand-mark__text">
+                        <span class="brand-mark__title" style="color: #FFFFFF;">Athenaeum</span>
+                        <span class="brand-mark__subtitle">Digital Library</span>
+                    </span>
+                </a>
+            </div>
+
+            <div class="auth-showcase__content">
+                <h1 class="auth-showcase__quote">
+                    Return to Your <span>Personal</span> Reading Shelf.
+                </h1>
+                <p class="auth-showcase__text">
+                    Sign in with your library credentials to borrow books from the live catalog, monitor active due dates,
+                    manage pending reservations, and review your account ledger.
+                </p>
+
+                <div class="auth-perks">
+                    <div class="auth-perk">
+                        <span class="auth-perk__icon" aria-hidden="true"><i class="fa-solid fa-book-open"></i></span>
+                        <span>Track all issued books and 14-day return schedules</span>
+                    </div>
+                    <div class="auth-perk">
+                        <span class="auth-perk__icon" aria-hidden="true"><i class="fa-solid fa-bookmark"></i></span>
+                        <span>Place or cancel pending title reservations anytime</span>
+                    </div>
+                    <div class="auth-perk">
+                        <span class="auth-perk__icon" aria-hidden="true"><i class="fa-solid fa-receipt"></i></span>
+                        <span>Filter pending and settled overdue fines in one place</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="auth-showcase__footer">
+                Protected by stateless JWT bearer authentication.
+            </div>
+        </aside>
+
+        <!-- Login Form Panel -->
+        <section class="auth-panel" aria-labelledby="loginHeading">
+            <div class="auth-card">
+                <div class="auth-card__top">
+                    <a href="index.html" class="auth-back-link">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span>Back to Homepage</span>
+                    </a>
+                </div>
+
+                <h2 class="auth-card__title" id="loginHeading">Welcome Back</h2>
+                <p class="auth-card__subtitle">Sign in to access your Athenaeum member workspace.</p>
+
+                <div id="alreadySignedInBanner" class="auth-session-banner" role="status">
+                    <span>Signed in as <strong id="signedInUserName">Member</strong></span>
+                    <a href="dashboard.html" class="btn btn--primary btn--sm">Dashboard</a>
+                </div>
+
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address <span class="required-mark">*</span></label>
+                        <div class="input-wrapper input-wrapper--icon">
+                            <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                            <input type="email" id="email" name="email" class="form-control" autocomplete="email" placeholder="you@example.com" required>
+                        </div>
+                        <span class="field-error" id="emailError"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password" class="form-label">Password <span class="required-mark">*</span></label>
+                        <div class="input-wrapper input-wrapper--icon input-wrapper--password">
+                            <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                            <input type="password" id="password" name="password" class="form-control" autocomplete="current-password" placeholder="Enter your password" required>
+                            <button type="button" class="password-toggle" data-toggle-password="password" aria-label="Show password" aria-pressed="false">
+                                <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="passwordError"></span>
+                    </div>
+
+                    <button type="submit" id="loginSubmitBtn" class="btn btn--primary btn--lg btn--block">
+                        <span>Sign In</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </button>
+
+                    <div id="loginFeedback" class="inline-feedback" role="alert" aria-live="polite"></div>
+                </form>
+
+                <div class="auth-card__footer">
+                    New to Athenaeum Digital Library?
+                    <a href="register.html">Create an account</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/common.js"></script>
+    <script src="js/login.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Administrative control panel for Athenaeum Digital Library — manage books, users, circulation, reservations, fines, and inquiries.">
+    <title>Admin Dashboard | Athenaeum Digital Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a href="#adminMainContent" class="skip-link">Skip to admin workspace</a>
+
+    <div class="dashboard-shell">
+        <!-- Mobile Sidebar Backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+        <!-- Admin Sidebar -->
+        <aside class="sidebar" id="adminSidebar" aria-label="Admin Navigation">
+            <div class="sidebar__header">
+                <a href="index.html" class="brand-mark" aria-label="Athenaeum Digital Library Home">
+                    <span class="brand-mark__crest" aria-hidden="true">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </span>
+                    <span class="brand-mark__text">
+                        <span class="brand-mark__title brand-mark__title--inverse">Athenaeum</span>
+                        <span class="brand-mark__subtitle">Admin Console</span>
+                    </span>
+                </a>
+                <button type="button" class="sidebar__close" id="closeSidebarBtn" aria-label="Close navigation menu">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar__nav">
+                <span class="sidebar__label">Administration</span>
+
+                <button type="button" class="sidebar-link is-active" data-section="overview">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+                        <span>Overview</span>
+                    </span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="books">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-swatchbook" aria-hidden="true"></i>
+                        <span>Manage Books</span>
+                    </span>
+                    <span class="sidebar-badge" id="navBooksBadge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="users">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-users" aria-hidden="true"></i>
+                        <span>Manage Users</span>
+                    </span>
+                    <span class="sidebar-badge" id="navUsersBadge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="issued">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                        <span>Issued Books</span>
+                    </span>
+                    <span class="sidebar-badge" id="navIssuedBadge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="reservations">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                        <span>Reservations</span>
+                    </span>
+                    <span class="sidebar-badge" id="navReservationsBadge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="fines">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <span>Fine Management</span>
+                    </span>
+                    <span class="sidebar-badge" id="navFinesBadge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="messages">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                        <span>Contact Messages</span>
+                    </span>
+                    <span class="sidebar-badge" id="navMessagesBadge">0</span>
+                </button>
+
+                <span class="sidebar__label sidebar__label--spaced">Public Site</span>
+
+                <a href="index.html" class="sidebar-link">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                        <span>View Homepage</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square fa-xs sidebar-link__ext" aria-hidden="true"></i>
+                </a>
+            </nav>
+
+            <div class="sidebar__footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user__avatar" id="sidebarAvatar">AD</div>
+                    <div class="sidebar-user__meta">
+                        <div class="sidebar-user__name" id="sidebarAdminName">Administrator</div>
+                        <div class="sidebar-user__role" id="sidebarAdminRole">Admin</div>
+                    </div>
+                </div>
+                <button type="button" id="logoutBtn" class="sidebar-logout">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="dashboard-topbar__left">
+                    <button type="button" class="sidebar-toggle-btn" id="openSidebarBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="adminSidebar">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <div>
+                        <h1 class="dashboard-topbar__title" id="topbarTitle">Overview</h1>
+                        <p class="dashboard-topbar__subtitle" id="topbarSubtitle">System-wide library catalog and circulation metrics</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-topbar__actions">
+                    <div class="topbar-profile-chip" title="Signed in Administrator">
+                        <span class="topbar-profile-chip__avatar" id="adminTopAvatar">AD</span>
+                        <span class="topbar-profile-chip__name" id="adminTopName">Administrator</span>
+                        <span class="status-badge status-badge--admin">Admin</span>
+                    </div>
+                    <button type="button" id="topbarRefreshBtn" class="btn btn--secondary btn--sm">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <a href="index.html" class="btn btn--secondary btn--sm">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                        <span>Catalog</span>
+                    </a>
+                </div>
+            </header>
+
+            <main class="dashboard-content" id="adminMainContent">
+                <!-- SECTION: OVERVIEW -->
+                <section class="dash-panel is-active" id="overviewSection" aria-labelledby="adminWelcomeHeading">
+                    <div class="welcome-banner">
+                        <div>
+                            <div class="welcome-banner__eyebrow">Administrator Workspace</div>
+                            <h2 class="welcome-banner__title" id="adminWelcomeHeading">Welcome, <span id="adminNameHeading">Administrator</span></h2>
+                            <p class="welcome-banner__desc" id="adminIdentityLine">
+                                Manage library catalog inventory, monitor member circulation, settle overdue fines, and review inquiries.
+                            </p>
+                        </div>
+                        <button type="button" class="btn btn--gold" id="overviewAddBookBtn">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                            <span>Add New Book</span>
+                        </button>
+                    </div>
+
+                    <div class="kpi-grid kpi-grid--5">
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Total Books</div>
+                                <div class="kpi-card__value" id="kpiTotalBooks">—</div>
+                                <div class="kpi-card__hint" id="kpiBooksHint">Loading catalog...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--navy" aria-hidden="true">
+                                <i class="fa-solid fa-swatchbook"></i>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Total Users</div>
+                                <div class="kpi-card__value" id="kpiTotalUsers">—</div>
+                                <div class="kpi-card__hint" id="kpiUsersHint">Loading accounts...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--sapphire" aria-hidden="true">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Issued Books</div>
+                                <div class="kpi-card__value" id="kpiIssuedBooks">—</div>
+                                <div class="kpi-card__hint" id="kpiIssuedHint">Loading circulation...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--emerald" aria-hidden="true">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Reservations</div>
+                                <div class="kpi-card__value" id="kpiReservations">—</div>
+                                <div class="kpi-card__hint" id="kpiReservationsHint">Loading holds...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--amber" aria-hidden="true">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Pending Fines</div>
+                                <div class="kpi-card__value" id="kpiPendingFines">—</div>
+                                <div class="kpi-card__hint" id="kpiPendingFinesHint">Loading ledger...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--crimson" aria-hidden="true">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="overview-split">
+                        <div class="surface-card">
+                            <div class="surface-card__header">
+                                <h3 class="surface-card__title">
+                                    <i class="fa-solid fa-book-bookmark" aria-hidden="true"></i>
+                                    <span>Recent Circulation Activity</span>
+                                </h3>
+                                <button type="button" class="btn btn--ghost btn--sm" data-jump-section="issued">
+                                    View All
+                                </button>
+                            </div>
+                            <div class="surface-card__body" id="overviewIssuedList"></div>
+                        </div>
+
+                        <div class="surface-card">
+                            <div class="surface-card__header">
+                                <h3 class="surface-card__title">
+                                    <i class="fa-solid fa-id-badge" aria-hidden="true"></i>
+                                    <span>Admin Profile &amp; Recent Inquiries</span>
+                                </h3>
+                                <button type="button" class="btn btn--ghost btn--sm" data-jump-section="messages">
+                                    Open Messages
+                                </button>
+                            </div>
+                            <div class="surface-card__body">
+                                <div class="profile-details-grid" style="margin-bottom: 18px;">
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Admin Name</div>
+                                        <div class="profile-detail-box__value" id="adminProfileName">—</div>
+                                    </div>
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Admin Email</div>
+                                        <div class="profile-detail-box__value" id="adminProfileEmail">—</div>
+                                    </div>
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Role</div>
+                                        <div class="profile-detail-box__value" id="adminProfileRole">—</div>
+                                    </div>
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Member Since</div>
+                                        <div class="profile-detail-box__value" id="adminProfileCreatedAt">—</div>
+                                    </div>
+                                </div>
+                                <div id="overviewMessagesList"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MANAGE BOOKS -->
+                <section class="dash-panel" id="booksSection" aria-labelledby="manageBooksHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="manageBooksHeading" class="panel-heading">Manage Books</h2>
+                            <p class="panel-subtitle">Add new editions, edit catalog metadata or copy counts, and remove unused entries.</p>
+                        </div>
+
+                        <div class="admin-toolbar-actions">
+                            <div class="search-box admin-search-box">
+                                <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+                                <label for="booksSearchInput" class="sr-only">Search catalog books</label>
+                                <input type="text" id="booksSearchInput" class="search-box__input" placeholder="Search title, author, ISBN..." autocomplete="off">
+                                <button type="button" id="clearBooksSearchBtn" class="search-box__clear" aria-label="Clear books search">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <label for="booksCategoryFilter" class="sr-only">Filter books by category</label>
+                            <select id="booksCategoryFilter" class="filter-select">
+                                <option value="">All Categories</option>
+                            </select>
+
+                            <button type="button" id="openAddBookBtn" class="btn btn--primary btn--toolbar">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                <span>Add Book</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="booksStateHost"></div>
+                        <div class="table-wrap" id="booksTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Author</th>
+                                        <th>ISBN</th>
+                                        <th>Category</th>
+                                        <th>Total Copies</th>
+                                        <th>Available Copies</th>
+                                        <th class="col-actions">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="booksTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MANAGE USERS -->
+                <section class="dash-panel" id="usersSection" aria-labelledby="manageUsersHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="manageUsersHeading" class="panel-heading">Manage Users</h2>
+                            <p class="panel-subtitle">View registered members and administrators in the library system.</p>
+                        </div>
+
+                        <div class="admin-toolbar-actions">
+                            <div class="search-box admin-search-box">
+                                <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+                                <label for="usersSearchInput" class="sr-only">Search users</label>
+                                <input type="text" id="usersSearchInput" class="search-box__input" placeholder="Search name, email, or ID..." autocomplete="off">
+                                <button type="button" id="clearUsersSearchBtn" class="search-box__clear" aria-label="Clear users search">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <label for="usersRoleFilter" class="sr-only">Filter users by role</label>
+                            <select id="usersRoleFilter" class="filter-select">
+                                <option value="ALL">All Roles</option>
+                                <option value="USER">Members (USER)</option>
+                                <option value="ADMIN">Admins (ADMIN)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="usersStateHost"></div>
+                        <div class="table-wrap" id="usersTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>User ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Role</th>
+                                        <th>Joined</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: ISSUED BOOKS -->
+                <section class="dash-panel" id="issuedSection" aria-labelledby="adminIssuedHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="adminIssuedHeading" class="panel-heading">Issued Books</h2>
+                            <p class="panel-subtitle">Track all member loans, due dates, return timestamps, and overdue records.</p>
+                        </div>
+
+                        <div class="admin-toolbar-actions">
+                            <div class="search-box admin-search-box">
+                                <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+                                <label for="issuedSearchInput" class="sr-only">Search issued books</label>
+                                <input type="text" id="issuedSearchInput" class="search-box__input" placeholder="Search user, book, or issue ID..." autocomplete="off">
+                                <button type="button" id="clearIssuedSearchBtn" class="search-box__clear" aria-label="Clear issued books search">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <label for="issuedStatusFilter" class="sr-only">Filter issued books by status</label>
+                            <select id="issuedStatusFilter" class="filter-select">
+                                <option value="ALL">All Statuses</option>
+                                <option value="ISSUED">Issued</option>
+                                <option value="OVERDUE">Overdue</option>
+                                <option value="RETURNED">Returned</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="issuedStateHost"></div>
+                        <div class="table-wrap" id="issuedTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Issue ID</th>
+                                        <th>User Name</th>
+                                        <th>Book Title</th>
+                                        <th>Issue Date</th>
+                                        <th>Due Date</th>
+                                        <th>Return Date</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="issuedTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: RESERVATIONS -->
+                <section class="dash-panel" id="reservationsSection" aria-labelledby="adminReservationsHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="adminReservationsHeading" class="panel-heading">Reservations</h2>
+                            <p class="panel-subtitle">Monitor waitlist reservations across members and cancel pending requests when needed.</p>
+                        </div>
+
+                        <div class="admin-toolbar-actions">
+                            <div class="search-box admin-search-box">
+                                <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+                                <label for="reservationsSearchInput" class="sr-only">Search reservations</label>
+                                <input type="text" id="reservationsSearchInput" class="search-box__input" placeholder="Search user, book, or ID..." autocomplete="off">
+                                <button type="button" id="clearReservationsSearchBtn" class="search-box__clear" aria-label="Clear reservations search">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <label for="reservationsStatusFilter" class="sr-only">Filter reservations by status</label>
+                            <select id="reservationsStatusFilter" class="filter-select">
+                                <option value="ALL">All Statuses</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="FULFILLED">Fulfilled</option>
+                                <option value="CANCELLED">Cancelled</option>
+                                <option value="EXPIRED">Expired</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="reservationsStateHost"></div>
+                        <div class="table-wrap" id="reservationsTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Reservation ID</th>
+                                        <th>User Name</th>
+                                        <th>Book Title</th>
+                                        <th>Reservation Date</th>
+                                        <th>Status</th>
+                                        <th class="col-actions">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reservationsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: FINE MANAGEMENT -->
+                <section class="dash-panel" id="finesSection" aria-labelledby="adminFinesHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="adminFinesHeading" class="panel-heading">Fine Management</h2>
+                            <p class="panel-subtitle">Review all member overdue fines (₹5/day) and mark settled records as paid.</p>
+                        </div>
+
+                        <div class="admin-toolbar-actions">
+                            <div class="search-box admin-search-box">
+                                <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+                                <label for="finesSearchInput" class="sr-only">Search fines</label>
+                                <input type="text" id="finesSearchInput" class="search-box__input" placeholder="Search user, book, or fine ID..." autocomplete="off">
+                                <button type="button" id="clearFinesSearchBtn" class="search-box__clear" aria-label="Clear fines search">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                            </div>
+
+                            <label for="adminFineStatusSelect" class="sr-only">Filter fines by payment status</label>
+                            <select id="adminFineStatusSelect" class="filter-select">
+                                <option value="ALL">All Fines</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="PAID">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fines-summary-strip">
+                        <div class="fines-summary-pill">
+                            <i class="fa-solid fa-clock" style="color: var(--accent-amber);" aria-hidden="true"></i>
+                            <span>Pending Total:</span>
+                            <strong id="adminFinesPendingTotal">₹0.00</strong>
+                        </div>
+                        <div class="fines-summary-pill">
+                            <i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);" aria-hidden="true"></i>
+                            <span>Paid Total:</span>
+                            <strong id="adminFinesPaidTotal">₹0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="finesStateHost"></div>
+                        <div class="table-wrap" id="finesTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Fine ID</th>
+                                        <th>User Name</th>
+                                        <th>Book &amp; Issue Ref</th>
+                                        <th>Overdue Days</th>
+                                        <th>Fine Amount</th>
+                                        <th>Payment Status</th>
+                                        <th>Paid Date</th>
+                                        <th class="col-actions">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: CONTACT MESSAGES -->
+                <section class="dash-panel" id="messagesSection" aria-labelledby="adminMessagesHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="adminMessagesHeading" class="panel-heading">Contact Messages</h2>
+                            <p class="panel-subtitle">Review inquiries submitted through the homepage contact desk.</p>
+                        </div>
+
+                        <div class="admin-toolbar-actions">
+                            <div class="search-box admin-search-box">
+                                <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+                                <label for="messagesSearchInput" class="sr-only">Search contact messages</label>
+                                <input type="text" id="messagesSearchInput" class="search-box__input" placeholder="Search name, email, or subject..." autocomplete="off">
+                                <button type="button" id="clearMessagesSearchBtn" class="search-box__clear" aria-label="Clear messages search">
+                                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="messagesStateHost"></div>
+                        <div class="table-wrap" id="messagesTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>Email</th>
+                                        <th>Subject</th>
+                                        <th>Message</th>
+                                        <th>Submitted</th>
+                                        <th class="col-actions">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="messagesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add / Edit Book Modal -->
+    <div class="modal-backdrop" id="bookFormModal" role="dialog" aria-modal="true" aria-labelledby="bookFormModalTitle" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-card__header">
+                <h3 class="modal-card__title" id="bookFormModalTitle">Add Book</h3>
+                <button type="button" class="modal-card__close" id="closeBookFormModalBtn" aria-label="Close book form">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <form id="bookForm" novalidate>
+                <div class="modal-card__body">
+                    <input type="hidden" id="bookIdInput">
+
+                    <div class="form-group">
+                        <label for="bookTitleInput" class="form-label">Book Title <span class="required-mark">*</span></label>
+                        <input type="text" id="bookTitleInput" class="form-control" maxlength="200" placeholder="e.g., Clean Architecture" required>
+                        <span class="field-error" id="bookTitleError"></span>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="bookAuthorInput" class="form-label">Author <span class="required-mark">*</span></label>
+                            <input type="text" id="bookAuthorInput" class="form-control" maxlength="150" placeholder="e.g., Robert C. Martin" required>
+                            <span class="field-error" id="bookAuthorError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookIsbnInput" class="form-label">ISBN <span class="required-mark">*</span></label>
+                            <input type="text" id="bookIsbnInput" class="form-control" maxlength="20" placeholder="e.g., 9780134494166" required>
+                            <span class="field-error" id="bookIsbnError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label for="bookCategoryInput" class="form-label">Category <span class="required-mark">*</span></label>
+                            <input type="text" id="bookCategoryInput" class="form-control" maxlength="100" placeholder="e.g., Software Engineering" required>
+                            <span class="field-error" id="bookCategoryError"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookCopiesInput" class="form-label">Total Copies <span class="required-mark">*</span></label>
+                            <input type="number" id="bookCopiesInput" class="form-control" min="1" step="1" placeholder="e.g., 5" required>
+                            <span class="field-hint" id="bookCopiesHint">Minimum 1 copy required.</span>
+                            <span class="field-error" id="bookCopiesError"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label for="bookDescriptionInput" class="form-label">Description</label>
+                        <textarea id="bookDescriptionInput" class="form-control" placeholder="Optional synopsis or edition notes..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-card__footer">
+                    <button type="button" class="btn btn--ghost" id="cancelBookFormBtn">Cancel</button>
+                    <button type="submit" class="btn btn--primary" id="saveBookBtn">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Read Contact Message Modal -->
+    <div class="modal-backdrop" id="messageReaderModal" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-card__header">
+                <h3 class="modal-card__title" id="messageModalTitle">Contact Message</h3>
+                <button type="button" class="modal-card__close" id="closeMessageModalBtn" aria-label="Close message dialog">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-card__body">
+                <div class="book-modal-meta" style="margin-top: 0;">
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">Sender Name</div>
+                        <div class="book-modal-meta__value" id="msgModalName">—</div>
+                    </div>
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">Sender Email</div>
+                        <div class="book-modal-meta__value" id="msgModalEmail">—</div>
+                    </div>
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">Message ID</div>
+                        <div class="book-modal-meta__value" style="font-family: var(--font-mono);" id="msgModalId">—</div>
+                    </div>
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">Submitted At</div>
+                        <div class="book-modal-meta__value" id="msgModalDate">—</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="book-modal-meta__label">Subject</div>
+                    <div style="font-weight: 700; font-size: 1.02rem; margin-top: 4px;" id="msgModalSubject">—</div>
+                </div>
+
+                <div style="margin-top: 16px;">
+                    <div class="book-modal-meta__label">Message Body</div>
+                    <div class="message-reader-box" id="msgModalBody">—</div>
+                </div>
+            </div>
+            <div class="modal-card__footer">
+                <button type="button" class="btn btn--primary" id="closeMessageModalFooterBtn">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/admin-dashboard.js"></script>
+</body>
+
+</html>

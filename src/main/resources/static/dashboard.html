@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Personal member dashboard for Athenaeum Digital Library — track borrowed books, reservations, overdue fines, and profile details.">
+    <title>Member Dashboard | Athenaeum Digital Library</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a href="#dashboardMainContent" class="skip-link">Skip to dashboard content</a>
+
+    <div class="dashboard-shell">
+        <!-- Mobile Sidebar Backdrop -->
+        <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="dashboardSidebar" aria-label="Dashboard Navigation">
+            <div class="sidebar__header">
+                <a href="index.html" class="brand-mark" aria-label="Athenaeum Digital Library Home">
+                    <span class="brand-mark__crest" aria-hidden="true">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </span>
+                    <span class="brand-mark__text">
+                        <span class="brand-mark__title brand-mark__title--inverse">Athenaeum</span>
+                        <span class="brand-mark__subtitle">Digital Library</span>
+                    </span>
+                </a>
+                <button type="button" class="sidebar__close" id="closeSidebarBtn" aria-label="Close navigation menu">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar__nav">
+                <span class="sidebar__label">Workspace</span>
+
+                <button type="button" class="sidebar-link is-active" data-section="overview">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+                        <span>Overview</span>
+                    </span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="profile">
+                    <span class="sidebar-link__left">
+                        <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                        <span>My Profile</span>
+                    </span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="borrowed">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+                        <span>My Borrowed Books</span>
+                    </span>
+                    <span class="sidebar-badge" id="navBorrowedBadge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="reservations">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                        <span>My Reservations</span>
+                    </span>
+                    <span class="sidebar-badge" id="navReservationsBadge">0</span>
+                </button>
+
+                <button type="button" class="sidebar-link" data-section="fines">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-receipt" aria-hidden="true"></i>
+                        <span>My Fines</span>
+                    </span>
+                    <span class="sidebar-badge" id="navFinesBadge">0</span>
+                </button>
+
+                <span class="sidebar__label sidebar__label--spaced">Catalog</span>
+
+                <a href="index.html#books" class="sidebar-link">
+                    <span class="sidebar-link__left">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                        <span>Explore Books</span>
+                    </span>
+                    <i class="fa-solid fa-arrow-up-right-from-square fa-xs sidebar-link__ext" aria-hidden="true"></i>
+                </a>
+            </nav>
+
+            <div class="sidebar__footer">
+                <div class="sidebar-user">
+                    <div class="sidebar-user__avatar" id="sidebarAvatar">DL</div>
+                    <div class="sidebar-user__meta">
+                        <div class="sidebar-user__name" id="sidebarUserName">Reader</div>
+                        <div class="sidebar-user__role" id="sidebarUserRole">Member</div>
+                    </div>
+                </div>
+                <button type="button" id="logoutBtn" class="sidebar-logout">
+                    <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div class="dashboard-topbar__left">
+                    <button type="button" class="sidebar-toggle-btn" id="openSidebarBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="dashboardSidebar">
+                        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                    </button>
+                    <div>
+                        <h1 class="dashboard-topbar__title" id="topbarTitle">Overview</h1>
+                        <p class="dashboard-topbar__subtitle" id="topbarSubtitle">Your digital library summary</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-topbar__actions">
+                    <div class="topbar-profile-chip" title="Signed in Member">
+                        <span class="topbar-profile-chip__avatar" id="topbarUserAvatar">DL</span>
+                        <span class="topbar-profile-chip__name" id="topbarUserName">Reader</span>
+                        <span id="topbarRoleBadgeHost"></span>
+                    </div>
+                    <button type="button" id="topbarRefreshBtn" class="btn btn--secondary btn--sm">
+                        <i class="fa-solid fa-rotate" aria-hidden="true"></i>
+                        <span>Refresh</span>
+                    </button>
+                    <a href="index.html#books" class="btn btn--secondary btn--sm">
+                        <i class="fa-solid fa-swatchbook" aria-hidden="true"></i>
+                        <span>Browse Catalog</span>
+                    </a>
+                </div>
+            </header>
+
+            <main class="dashboard-content" id="dashboardMainContent">
+                <!-- SECTION: OVERVIEW -->
+                <section class="dash-panel is-active" id="overviewSection" aria-labelledby="welcomeUserHeading">
+                    <div class="welcome-banner">
+                        <div>
+                            <div class="welcome-banner__eyebrow">Member Workspace</div>
+                            <h2 class="welcome-banner__title" id="welcomeUserHeading">Welcome back, <span id="userName">Reader</span>!</h2>
+                            <p class="welcome-banner__desc">
+                                Monitor your active loans, manage pending reservations, and track overdue fines in one place.
+                            </p>
+                        </div>
+                        <a href="index.html#books" class="btn btn--gold">
+                            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                            <span>Borrow or Reserve Books</span>
+                        </a>
+                    </div>
+
+                    <div class="kpi-grid">
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Active Borrowed</div>
+                                <div class="kpi-card__value" id="kpiActiveBorrowed">—</div>
+                                <div class="kpi-card__hint" id="kpiTotalBorrowedHint">Loading records...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--navy" aria-hidden="true">
+                                <i class="fa-solid fa-book-open"></i>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Overdue Loans</div>
+                                <div class="kpi-card__value" id="kpiOverdueCount">—</div>
+                                <div class="kpi-card__hint">₹5 / overdue day upon return</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--crimson" aria-hidden="true">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Pending Reservations</div>
+                                <div class="kpi-card__value" id="kpiPendingReservations">—</div>
+                                <div class="kpi-card__hint" id="kpiTotalReservationsHint">Loading holds...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--amber" aria-hidden="true">
+                                <i class="fa-solid fa-bookmark"></i>
+                            </div>
+                        </article>
+
+                        <article class="kpi-card">
+                            <div>
+                                <div class="kpi-card__label">Pending Fines</div>
+                                <div class="kpi-card__value" id="kpiPendingFinesAmount">—</div>
+                                <div class="kpi-card__hint" id="kpiPendingFinesCount">Loading ledger...</div>
+                            </div>
+                            <div class="kpi-card__icon kpi-card__icon--emerald" aria-hidden="true">
+                                <i class="fa-solid fa-indian-rupee-sign"></i>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="overview-split">
+                        <div class="surface-card">
+                            <div class="surface-card__header">
+                                <h3 class="surface-card__title">
+                                    <i class="fa-solid fa-book-bookmark" aria-hidden="true"></i>
+                                    <span>Active Borrowed Books</span>
+                                </h3>
+                                <button type="button" class="btn btn--ghost btn--sm" data-jump-section="borrowed">
+                                    View All
+                                </button>
+                            </div>
+                            <div class="surface-card__body" id="overviewBorrowedList"></div>
+                        </div>
+
+                        <div class="surface-card">
+                            <div class="surface-card__header">
+                                <h3 class="surface-card__title">
+                                    <i class="fa-solid fa-hourglass-half" aria-hidden="true"></i>
+                                    <span>Pending Reservations &amp; Fines</span>
+                                </h3>
+                                <button type="button" class="btn btn--ghost btn--sm" data-jump-section="reservations">
+                                    Manage
+                                </button>
+                            </div>
+                            <div class="surface-card__body" id="overviewPendingList"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MY PROFILE -->
+                <section class="dash-panel" id="profileSection" aria-labelledby="profileHeading">
+                    <div class="profile-layout">
+                        <div class="surface-card">
+                            <div class="surface-card__header">
+                                <h2 class="surface-card__title" id="profileHeading">
+                                    <i class="fa-regular fa-id-card" aria-hidden="true"></i>
+                                    <span>Account Details</span>
+                                </h2>
+                                <button type="button" id="toggleEditProfileBtn" class="btn btn--secondary btn--sm">
+                                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                                    <span>Edit Profile</span>
+                                </button>
+                            </div>
+                            <div class="surface-card__body" id="profileCardBody">
+                                <div class="profile-identity">
+                                    <div class="profile-avatar-lg" id="profileAvatarLg">DL</div>
+                                    <div>
+                                        <h3 id="profileNameHeading" style="font-family: var(--font-display); font-size: 1.4rem;">Loading...</h3>
+                                        <div style="margin-top: 6px;" id="profileRoleBadgeHost"></div>
+                                    </div>
+                                </div>
+
+                                <div class="profile-details-grid">
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Full Name</div>
+                                        <div class="profile-detail-box__value" id="profileName">—</div>
+                                    </div>
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Email Address</div>
+                                        <div class="profile-detail-box__value" id="profileEmail">—</div>
+                                    </div>
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Account Role</div>
+                                        <div class="profile-detail-box__value" id="profileRole">—</div>
+                                    </div>
+                                    <div class="profile-detail-box">
+                                        <div class="profile-detail-box__label">Member Since</div>
+                                        <div class="profile-detail-box__value" id="profileCreatedAt">—</div>
+                                    </div>
+                                </div>
+
+                                <!-- Edit Profile Form (hidden by default) -->
+                                <form id="editProfileForm" style="display: none; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border-subtle);" novalidate>
+                                    <h4 style="font-size: 1rem; margin-bottom: 14px;">Update Profile Information</h4>
+                                    <div class="form-row-2">
+                                        <div class="form-group">
+                                            <label for="editNameInput" class="form-label">Full Name <span class="required-mark">*</span></label>
+                                            <input type="text" id="editNameInput" class="form-control" maxlength="100" required>
+                                            <span class="field-error" id="editNameError"></span>
+                                        </div>
+                                        <div class="form-group">
+                                            <label for="editEmailInput" class="form-label">Email Address <span class="required-mark">*</span></label>
+                                            <input type="email" id="editEmailInput" class="form-control" maxlength="150" required>
+                                            <span class="field-error" id="editEmailError"></span>
+                                        </div>
+                                    </div>
+                                    <p class="field-hint" style="margin-bottom: 14px;">
+                                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                                        Note: If you change your email address, you will need to sign in again so a new JWT token is issued for your updated email.
+                                    </p>
+                                    <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                                        <button type="button" id="cancelEditProfileBtn" class="btn btn--ghost btn--sm">Cancel</button>
+                                        <button type="submit" id="saveProfileBtn" class="btn btn--primary btn--sm">Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+
+                        <div class="surface-card">
+                            <div class="surface-card__header">
+                                <h3 class="surface-card__title">
+                                    <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+                                    <span>My Contact Inquiries</span>
+                                </h3>
+                                <a href="index.html#contact" class="btn btn--ghost btn--sm">New Inquiry</a>
+                            </div>
+                            <div class="surface-card__body" id="userMessagesContainer"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MY BORROWED BOOKS -->
+                <section class="dash-panel" id="borrowedSection" aria-labelledby="borrowedHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="borrowedHeading" class="panel-heading">My Borrowed Books</h2>
+                            <p class="panel-subtitle">Track active issues, due dates, return dates, and self-service returns.</p>
+                        </div>
+
+                        <div class="toolbar-controls">
+                            <label for="borrowedStatusFilter" class="sr-only">Filter borrowed books by status</label>
+                            <select id="borrowedStatusFilter" class="filter-select">
+                                <option value="ALL">All Statuses</option>
+                                <option value="ISSUED">Issued</option>
+                                <option value="OVERDUE">Overdue</option>
+                                <option value="RETURNED">Returned</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="borrowedStateHost"></div>
+                        <div class="table-wrap" id="borrowedTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Book Title</th>
+                                        <th>Issue Date</th>
+                                        <th>Due Date</th>
+                                        <th>Return Date</th>
+                                        <th>Status</th>
+                                        <th class="col-actions">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="borrowedBooksTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MY RESERVATIONS -->
+                <section class="dash-panel" id="reservationsSection" aria-labelledby="reservationsHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="reservationsHeading" class="panel-heading">My Reservations</h2>
+                            <p class="panel-subtitle">Monitor reserved titles and cancel pending holds anytime.</p>
+                        </div>
+
+                        <div class="toolbar-controls">
+                            <label for="reservationStatusFilter" class="sr-only">Filter reservations by status</label>
+                            <select id="reservationStatusFilter" class="filter-select">
+                                <option value="ALL">All Statuses</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="FULFILLED">Fulfilled</option>
+                                <option value="CANCELLED">Cancelled</option>
+                                <option value="EXPIRED">Expired</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="reservationsStateHost"></div>
+                        <div class="table-wrap" id="reservationsTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Book Title</th>
+                                        <th>Reservation Date</th>
+                                        <th>Status</th>
+                                        <th class="col-actions">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reservationsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SECTION: MY FINES -->
+                <section class="dash-panel" id="finesSection" aria-labelledby="finesHeading">
+                    <div class="panel-toolbar">
+                        <div>
+                            <h2 id="finesHeading" class="panel-heading">My Fines</h2>
+                            <p class="panel-subtitle">Review overdue fine calculations (₹5 per day) and payment status records.</p>
+                        </div>
+
+                        <div class="toolbar-controls">
+                            <label for="fineStatusFilter" class="sr-only">Filter fines by payment status</label>
+                            <select id="fineStatusFilter" class="filter-select">
+                                <option value="ALL">All Fines</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="PAID">Paid</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="fines-summary-strip">
+                        <div class="fines-summary-pill">
+                            <i class="fa-solid fa-clock" style="color: var(--accent-amber);" aria-hidden="true"></i>
+                            <span>Pending Balance:</span>
+                            <strong id="finesPendingTotal">₹0.00</strong>
+                        </div>
+                        <div class="fines-summary-pill">
+                            <i class="fa-solid fa-circle-check" style="color: var(--accent-emerald);" aria-hidden="true"></i>
+                            <span>Settled Total:</span>
+                            <strong id="finesPaidTotal">₹0.00</strong>
+                        </div>
+                    </div>
+
+                    <div class="surface-card">
+                        <div id="finesStateHost"></div>
+                        <div class="table-wrap" id="finesTableWrap">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Book &amp; Issue Ref</th>
+                                        <th>Overdue Days</th>
+                                        <th>Fine Amount</th>
+                                        <th>Payment Status</th>
+                                        <th>Paid Date</th>
+                                        <th class="col-actions">Action</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="finesTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

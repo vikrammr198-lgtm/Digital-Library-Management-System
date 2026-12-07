@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Athenaeum Digital Library — Explore curated books, borrow titles online, manage reservations, and track your reading dashboard.">
+    <title>Athenaeum Digital Library | Discover Your Next Read</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Sticky Header -->
+    <header class="site-header" id="siteHeader">
+        <div class="container">
+            <nav class="navbar" aria-label="Primary Navigation">
+                <a href="index.html" class="brand-mark" aria-label="Athenaeum Digital Library Home">
+                    <span class="brand-mark__crest" aria-hidden="true">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </span>
+                    <span class="brand-mark__text">
+                        <span class="brand-mark__title">Athenaeum</span>
+                        <span class="brand-mark__subtitle">Digital Library</span>
+                    </span>
+                </a>
+
+                <ul class="nav-menu">
+                    <li><a href="#home" class="is-active">Home</a></li>
+                    <li><a href="#books">Explore Books</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+
+                <div class="nav-actions" id="navActions">
+                    <a href="login.html" class="btn btn--ghost btn--sm" id="navLoginLink">Login</a>
+                    <a href="register.html" class="btn btn--primary btn--sm" id="navRegisterLink">Register</a>
+                </div>
+
+                <button type="button" class="hamburger-btn" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Mobile Drawer -->
+        <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+            <ul class="mobile-drawer__links">
+                <li><a href="#home"><span>Home</span><i class="fa-solid fa-chevron-right fa-xs"></i></a></li>
+                <li><a href="#books"><span>Explore Books</span><i class="fa-solid fa-chevron-right fa-xs"></i></a></li>
+                <li><a href="#about"><span>About</span><i class="fa-solid fa-chevron-right fa-xs"></i></a></li>
+                <li><a href="#features"><span>Features</span><i class="fa-solid fa-chevron-right fa-xs"></i></a></li>
+                <li><a href="#contact"><span>Contact</span><i class="fa-solid fa-chevron-right fa-xs"></i></a></li>
+            </ul>
+            <div class="mobile-drawer__actions" id="mobileAuthActions">
+                <a href="login.html" class="btn btn--secondary btn--sm">Login</a>
+                <a href="register.html" class="btn btn--primary btn--sm">Register</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section" id="home">
+            <div class="container">
+                <div class="hero-grid">
+                    <div class="hero-content">
+                        <span class="section-eyebrow">
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                            Modern Reading &amp; Circulation Platform
+                        </span>
+                        <h1 class="hero-content__title">
+                            Curated Knowledge, <span>Effortlessly</span> Managed.
+                        </h1>
+                        <p class="hero-content__desc">
+                            Browse our live library catalog by title or subject, borrow available editions in seconds,
+                            reserve checked-out titles, and keep track of due dates and fines from your personal workspace.
+                        </p>
+
+                        <div class="hero-cta-group">
+                            <a href="#books" class="btn btn--primary btn--lg">
+                                <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                                <span>Explore Books</span>
+                            </a>
+                            <a href="register.html" class="btn btn--secondary btn--lg" id="heroSecondaryCta">
+                                <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                                <span>Get Started</span>
+                            </a>
+                        </div>
+
+                        <div class="hero-highlights">
+                            <div class="hero-highlight-item">
+                                <i class="fa-solid fa-clock" aria-hidden="true"></i>
+                                <span>14-Day Standard Loan</span>
+                            </div>
+                            <div class="hero-highlight-item">
+                                <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                                <span>Instant Waitlist Reservations</span>
+                            </div>
+                            <div class="hero-highlight-item">
+                                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                                <span>Personal Member Dashboard</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <div class="hero-frame" id="heroFrame">
+                            <img src="images/hero-library.jpg" alt="Sunlit contemporary digital library reading room with navy bookshelves and reading desk" class="hero-frame__img" id="heroIllustration">
+                            <div class="hero-frame__fallback" aria-hidden="true">
+                                <div class="hero-frame__fallback-icon">
+                                    <i class="fa-solid fa-landmark"></i>
+                                </div>
+                                <h2 style="font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 8px;">Athenaeum Digital Library</h2>
+                                <p style="color: var(--ink-inverse-muted); max-width: 320px; font-size: 0.92rem;">
+                                    Real-time catalog search, borrowing circulation, reservations, and member account tracking.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="hero-floating-card">
+                            <div class="hero-floating-card__icon" aria-hidden="true">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </div>
+                            <div>
+                                <div class="hero-floating-card__label">Live Shelf Status</div>
+                                <div class="hero-floating-card__value" id="heroLiveSummary">Connecting to catalog...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Library Statistics (Strictly Backend-Derived) -->
+        <section class="stats-section" aria-labelledby="statsHeading">
+            <div class="container">
+                <div class="stats-bar">
+                    <div class="stats-bar__header">
+                        <h2 class="stats-bar__title" id="statsHeading">Live Collection Overview</h2>
+                        <span class="stats-bar__source" id="statsSourceBadge">
+                            <i class="fa-solid fa-database" aria-hidden="true"></i>
+                            <span>Synced with Catalog API</span>
+                        </span>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-item__value" id="statTotalTitles">—</div>
+                            <div class="stat-item__label">Catalog Titles</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-item__value" id="statTotalCopies">—</div>
+                            <div class="stat-item__label">Total Library Copies</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-item__value" id="statAvailableCopies">—</div>
+                            <div class="stat-item__label">Currently Available Copies</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-item__value" id="statCategories">—</div>
+                            <div class="stat-item__label">Subject Categories</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Explore Books Section -->
+        <section class="books-section" id="books" aria-labelledby="exploreHeading">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow">
+                        <i class="fa-solid fa-swatchbook" aria-hidden="true"></i>
+                        Live Catalog
+                    </span>
+                    <h2 class="section-heading" id="exploreHeading">Explore Our Collection</h2>
+                    <p class="section-subtitle">
+                        Search by title, filter across subject categories, inspect real-time copy availability, and borrow or reserve titles directly.
+                    </p>
+                </div>
+
+                <!-- Search & Filters -->
+                <div class="catalog-toolbar">
+                    <div class="catalog-controls">
+                        <div class="search-box">
+                            <i class="fa-solid fa-magnifying-glass search-box__icon" aria-hidden="true"></i>
+                            <label for="searchInput" class="sr-only">Search books by title</label>
+                            <input type="text" id="searchInput" class="search-box__input" placeholder="Search books by title..." autocomplete="off">
+                            <button type="button" id="clearSearchBtn" class="search-box__clear" aria-label="Clear search">
+                                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                            </button>
+                        </div>
+
+                        <div class="catalog-category-wrap">
+                            <label for="categoryFilter" class="sr-only">Filter by category</label>
+                            <select id="categoryFilter" class="filter-select">
+                                <option value="">All Categories</option>
+                            </select>
+                        </div>
+
+                        <label class="availability-toggle" for="availableOnlyToggle">
+                            <input type="checkbox" id="availableOnlyToggle">
+                            <span>Available only</span>
+                        </label>
+
+                        <button type="button" id="resetFiltersBtn" class="btn btn--ghost btn--toolbar">
+                            <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+                            <span>Reset</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="catalog-meta-row">
+                    <div class="catalog-count" id="catalogCount" aria-live="polite">Loading catalog...</div>
+                </div>
+
+                <!-- Dynamic Books Grid -->
+                <div class="books-grid" id="booksContainer" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about" aria-labelledby="aboutHeading">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-copy">
+                        <span class="section-eyebrow">
+                            <i class="fa-solid fa-landmark" aria-hidden="true"></i>
+                            About Athenaeum
+                        </span>
+                        <h2 class="section-heading" id="aboutHeading">Built for Clarity, Accountability, and Quiet Focus.</h2>
+                        <p style="margin-top: 18px;">
+                            Athenaeum Digital Library unifies catalog discovery and member circulation in one coherent platform.
+                            Whether you are researching technical references or borrowing literature for leisure, every copy count,
+                            due date, reservation queue, and overdue ledger entry stays transparent in real time.
+                        </p>
+                        <p>
+                            Members enjoy a structured 14-day borrowing window per issued title. When every copy of a title is
+                            checked out, you can place a pending reservation and manage or cancel your holds directly from your dashboard.
+                        </p>
+
+                        <div class="about-pillars">
+                            <div class="about-pillar">
+                                <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                                <span>Real-Time Copy Counts</span>
+                            </div>
+                            <div class="about-pillar">
+                                <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+                                <span>14-Day Loan Window</span>
+                            </div>
+                            <div class="about-pillar">
+                                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                                <span>JWT-Protected Accounts</span>
+                            </div>
+                            <div class="about-pillar">
+                                <i class="fa-solid fa-indian-rupee-sign" aria-hidden="true"></i>
+                                <span>Transparent ₹5/Day Ledger</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="about-card-panel">
+                        <h3 style="font-family: var(--font-display); font-size: 1.4rem; margin-bottom: 22px;">How Circulation Works</h3>
+                        <div class="workflow-list">
+                            <div class="workflow-item">
+                                <span class="workflow-item__num">01</span>
+                                <div>
+                                    <h3>Discover &amp; Inspect Availability</h3>
+                                    <p>Search titles across the catalog and check exact available vs. total copies before borrowing.</p>
+                                </div>
+                            </div>
+                            <div class="workflow-item">
+                                <span class="workflow-item__num">02</span>
+                                <div>
+                                    <h3>Borrow or Place a Reservation</h3>
+                                    <p>Issue available titles immediately for 14 days, or reserve unavailable titles until copies return.</p>
+                                </div>
+                            </div>
+                            <div class="workflow-item">
+                                <span class="workflow-item__num">03</span>
+                                <div>
+                                    <h3>Track Returns &amp; Overdue Fines</h3>
+                                    <p>Monitor due dates, return books from your dashboard, and review or settle any overdue fine entries.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features-section" id="features" aria-labelledby="featuresHeading">
+            <div class="container">
+                <div class="section-header-center">
+                    <span class="section-eyebrow">
+                        <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+                        Platform Capabilities
+                    </span>
+                    <h2 class="section-heading" id="featuresHeading">Everything You Need in One Library System</h2>
+                    <p class="section-subtitle">
+                        Designed around the complete member workflow — from catalog search to personal circulation management.
+                    </p>
+                </div>
+
+                <div class="features-grid">
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <h3>Explore Books</h3>
+                        <p>Browse the complete library collection with instant title search, subject category filtering, ISBN metadata, and live copy availability.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <i class="fa-solid fa-book-bookmark"></i>
+                        </div>
+                        <h3>Borrow Books</h3>
+                        <p>Authenticated members can issue available copies directly with automatic duplicate-loan protection and a 14-day return schedule.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <h3>Manage Reservations</h3>
+                        <p>Reserve out-of-stock books in a single click, monitor reservation statuses (Pending, Fulfilled, Cancelled, Expired), and cancel anytime.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <i class="fa-solid fa-list-check"></i>
+                        </div>
+                        <h3>Track Borrowed Books</h3>
+                        <p>View every active and returned loan with issue dates, due dates, return dates, status badges, and self-service book returns.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <i class="fa-solid fa-receipt"></i>
+                        </div>
+                        <h3>Monitor Overdue Fines</h3>
+                        <p>Automatic ₹5/day overdue calculations upon return, filterable across Pending and Paid statuses with ledger settlement tracking.</p>
+                    </article>
+
+                    <article class="feature-card">
+                        <div class="feature-card__icon" aria-hidden="true">
+                            <i class="fa-solid fa-user-gear"></i>
+                        </div>
+                        <h3>Personal Library Workspace</h3>
+                        <p>Access your role-aware member dashboard to review profile details, update account info, and view submitted contact messages.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact-section" id="contact" aria-labelledby="contactHeading">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-info-card">
+                        <span class="section-eyebrow">
+                            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                            Contact Desk
+                        </span>
+                        <h2 class="section-heading" id="contactHeading" style="font-size: 2rem;">Send Us a Message</h2>
+                        <p style="margin-top: 12px; color: var(--ink-secondary); font-size: 0.96rem;">
+                            Have a question about book availability, borrowing rules, reservations, or fine records?
+                            Submit an inquiry directly to our library administration desk.
+                        </p>
+
+                        <div class="contact-info-list">
+                            <div class="contact-info-item">
+                                <div class="contact-info-item__icon" aria-hidden="true">
+                                    <i class="fa-solid fa-paper-plane"></i>
+                                </div>
+                                <div>
+                                    <h4>Direct Message Submission</h4>
+                                    <p>Messages are persisted directly in the library system via our contact API.</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-item__icon" aria-hidden="true">
+                                    <i class="fa-solid fa-user-check"></i>
+                                </div>
+                                <div>
+                                    <h4>Account Association</h4>
+                                    <p>When signed in, your message is automatically linked to your member profile.</p>
+                                </div>
+                            </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-item__icon" aria-hidden="true">
+                                    <i class="fa-solid fa-shield-halved"></i>
+                                </div>
+                                <div>
+                                    <h4>Open Access Inquiry</h4>
+                                    <p>Both visitors and registered members can reach out without requiring login.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card">
+                        <form id="contactForm" novalidate>
+                            <div class="form-row-2">
+                                <div class="form-group">
+                                    <label for="contactName" class="form-label">Full Name <span class="required-mark">*</span></label>
+                                    <input type="text" id="contactName" class="form-control" maxlength="100" placeholder="Jane Doe" required>
+                                    <span class="field-error" id="contactNameError"></span>
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail" class="form-label">Email Address <span class="required-mark">*</span></label>
+                                    <input type="email" id="contactEmail" class="form-control" maxlength="150" placeholder="jane@example.com" required>
+                                    <span class="field-error" id="contactEmailError"></span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactSubject" class="form-label">Subject <span class="required-mark">*</span></label>
+                                <input type="text" id="contactSubject" class="form-control" maxlength="200" placeholder="Book request or account inquiry" required>
+                                <span class="field-error" id="contactSubjectError"></span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contactMessage" class="form-label">Message <span class="required-mark">*</span></label>
+                                <textarea id="contactMessage" class="form-control" placeholder="Write your message here..." required></textarea>
+                                <span class="field-error" id="contactMessageError"></span>
+                            </div>
+
+                            <button type="submit" id="contactSubmitBtn" class="btn btn--primary btn--lg btn--block">
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                <span>Send Message</span>
+                            </button>
+
+                            <div id="contactFeedback" class="inline-feedback" role="status" aria-live="polite"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="index.html" class="brand-mark">
+                        <span class="brand-mark__crest" aria-hidden="true">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </span>
+                        <span class="brand-mark__text">
+                            <span class="brand-mark__title" style="color: #FFFFFF;">Athenaeum</span>
+                            <span class="brand-mark__subtitle">Digital Library</span>
+                        </span>
+                    </a>
+                    <p class="footer-brand-desc">
+                        A modern digital library platform for discovering books, managing loans and reservations, and keeping track of reading activity.
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Explore</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#books">Explore Books</a></li>
+                        <li><a href="#about">About Library</a></li>
+                        <li><a href="#features">Capabilities</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Member Portal</h4>
+                    <ul class="footer-links">
+                        <li><a href="login.html">Member Login</a></li>
+                        <li><a href="register.html">Create Account</a></li>
+                        <li><a href="dashboard.html">My Dashboard</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#contact">Contact Library Desk</a></li>
+                        <li><a href="#about">Borrowing Policy (14 Days)</a></li>
+                        <li><a href="#about">Overdue Rate (₹5 / Day)</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; <span id="footerYear">2026</span> Athenaeum Digital Library Management System.</span>
+                <span>Powered by Spring Boot &amp; RESTful Architecture</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Book Details Modal -->
+    <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bookModalTitle" aria-hidden="true">
+        <div class="modal-card">
+            <div class="modal-card__header">
+                <h3 class="modal-card__title" id="bookModalTitle">Book Details</h3>
+                <button type="button" class="modal-card__close" id="closeBookModalBtn" aria-label="Close book details">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="modal-card__body">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+                    <span id="modalBookAuthor" style="font-weight: 600; color: var(--ink-secondary);"></span>
+                    <span id="modalBookBadgeHost"></span>
+                </div>
+
+                <div class="book-modal-meta">
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">Category</div>
+                        <div class="book-modal-meta__value" id="modalBookCategory">—</div>
+                    </div>
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">ISBN</div>
+                        <div class="book-modal-meta__value" style="font-family: var(--font-mono); font-size: 0.88rem;" id="modalBookIsbn">—</div>
+                    </div>
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">Available Copies</div>
+                        <div class="book-modal-meta__value" id="modalBookAvailable">—</div>
+                    </div>
+                    <div class="book-modal-meta__item">
+                        <div class="book-modal-meta__label">Total Copies</div>
+                        <div class="book-modal-meta__value" id="modalBookTotal">—</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="book-modal-meta__label" style="margin-bottom: 6px;">Synopsis &amp; Overview</div>
+                    <p id="modalBookDescription" class="modal-card__message"></p>
+                </div>
+            </div>
+            <div class="modal-card__footer">
+                <button type="button" class="btn btn--ghost" id="cancelBookModalBtn">Close</button>
+                <button type="button" class="btn btn--primary" id="modalPrimaryActionBtn">Borrow Book</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/common.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
