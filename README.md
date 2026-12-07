@@ -138,6 +138,23 @@ The application runs at:
 ```text
 http://localhost:8082/
 ```
+## 🔑 Login Instructions
+
+After successfully starting the application, open:
+
+`http://localhost:8082/`
+
+### 1. User Access
+- New users can create an account using the **Register** option.
+- After registration, users can log in using their registered email address and password.
+- Successful login redirects users to the User Dashboard.
+
+### 2. Admin Access
+- Administrators can log in through the same login page.
+- Admin access requires an account with the `ADMIN` role.
+- The Admin Dashboard provides access to book management, user management, issued books, reservations, fines, and contact messages.
+
+**Note:** The application does not provide publicly shared default Admin credentials. An administrator account must be provisioned securely in the database with the appropriate role. Never assign yourself an Admin role through an ordinary public registration process.
 
 Spring Boot and Hibernate manage the database table creation and updates through the configured JPA settings.
 
