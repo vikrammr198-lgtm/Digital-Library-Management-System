@@ -1,6 +1,10 @@
 # 📚 Digital Library Management System
 
-A full-stack Digital Library Management System built using **Java, Spring Boot, MySQL, HTML, CSS, and JavaScript**. The application provides separate Admin and User dashboards with secure authentication, role-based authorization, and library management functionality.
+A full-stack Digital Library Management System developed using Java 25, Spring Boot, Spring Security, Spring Data JPA, Hibernate, MySQL, JWT, HTML5, CSS3, and JavaScript.
+
+The application follows a layered backend architecture with RESTful APIs and integrates a responsive frontend with a MySQL database.
+
+It provides separate Admin and User dashboards, secure JWT-based authentication, role-based authorization, and comprehensive library management functionalities.
 
 ## 🚀 Features
 
